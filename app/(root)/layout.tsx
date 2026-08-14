@@ -1,15 +1,21 @@
 import { onBoard } from '@/feature/auth/action/onboard';
-import { auth } from '@clerk/nextjs/server';
+import { ChatShell } from '@/feature/conversation/component/chat-shell';
+import { auth } from '@clerk/nextjs/server'
 import React from 'react'
 
-const RootGroupLayout =async({children}: {children: React.ReactNode}) => {
+/**
+ * Authenticated app layout — protects routes, syncs user to DB, and wraps content in `ChatShell`.
+ */
+const RootGrouplayout = async ({ children }: { children: React.ReactNode }) => {
+
     await auth.protect();
     await onBoard();
-  return (
-    <div>
-       {children} 
-    </ div>
-  )
+
+    return (
+        <ChatShell>
+            {children}
+        </ChatShell>
+    )
 }
 
-export default RootGroupLayout 
+export default RootGrouplayout
